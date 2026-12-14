@@ -29,12 +29,12 @@ We will respond within 48 hours and keep you updated during remediation.
 Security reports are welcome for:
 
 - The plugin itself (macOS application code)
-- The bundled Python script and its dependencies
+- The native Swift exporter and bundled tag dictionary
 - Build and release scripts
 
 **Not in scope:**
 
-- Third-party frameworks (Horos SDK, OsiriX SDK)
+- Third-party frameworks (IsiXPluginKit)
 - macOS OS vulnerabilities
 - Network/transport issues unrelated to the plugin
 

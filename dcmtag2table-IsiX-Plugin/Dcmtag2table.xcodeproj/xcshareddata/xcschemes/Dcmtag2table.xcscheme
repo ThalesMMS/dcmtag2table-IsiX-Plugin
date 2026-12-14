@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "659218901F22BA3EFBAD5065"
-               BuildableName = "Dcmtag2table.isixplugin"
+               BuildableName = "dcmtag2table-IsiX-Plugin.isixplugin"
                BlueprintName = "Dcmtag2table"
                ReferencedContainer = "container:Dcmtag2table.xcodeproj">
             </BuildableReference>
@@ -43,7 +43,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "659218901F22BA3EFBAD5065"
-            BuildableName = "Dcmtag2table.isixplugin"
+            BuildableName = "dcmtag2table-IsiX-Plugin.isixplugin"
             BlueprintName = "Dcmtag2table"
             ReferencedContainer = "container:Dcmtag2table.xcodeproj">
          </BuildableReference>
@@ -98,7 +98,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "659218901F22BA3EFBAD5065"
-            BuildableName = "Dcmtag2table.isixplugin"
+            BuildableName = "dcmtag2table-IsiX-Plugin.isixplugin"
             BlueprintName = "Dcmtag2table"
             ReferencedContainer = "container:Dcmtag2table.xcodeproj">
          </BuildableReference>

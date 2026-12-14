@@ -15,7 +15,7 @@ import UniformTypeIdentifiers
 
 /// The plugin's entry point. Info.plist names it as `Dcmtag2table.Dcmtag2tablePlugin`.
 public final class Dcmtag2tablePlugin: IsiXPlugin {
-    private static let title = "dcmtag2table"
+    private static let title = Bundle(for: Dcmtag2tablePlugin.self).object(forInfoDictionaryKey: "CFBundleName") as? String ?? "dcmtag2table"
     private enum TagChoice: Int { case defaults, chooseFile, legacyFile }
 
     private var context: IsiXPluginContext?
@@ -98,7 +98,7 @@ public final class Dcmtag2tablePlugin: IsiXPlugin {
             let dictionary = Bundle(for: Self.self).url(forResource: "DicomKeywords", withExtension: "tsv")
             let columns = try TagSelection.columns(file: file, dictionary: dictionary)
             let exporter = Exporter(files: files, columns: columns, destination: destination, log: log)
-            exportTask = try context.startTask(named: "dcmtag2table export") { [weak self] progress in
+            exportTask = try context.startTask(named: "\(Self.title) export") { [weak self] progress in
                 let message: String
                 do {
                     message = try exporter.run(progress: progress)

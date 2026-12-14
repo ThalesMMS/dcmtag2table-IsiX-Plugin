@@ -4,25 +4,13 @@
 
 ### "Plugin not appearing in the menu"
 
-- Ensure the `.osirixplugin` file is placed in the correct folder:
-  - **Horos:** `~/Library/Application Support/Horos/Plugins/`
-  - **OsiriX:** `~/Library/Application Support/OsiriX/Plugins/`
-- Restart Horos/OsiriX completely
-- Confirm via `Plugins > Database` that `dcmtag2table` appears
+- Use the GitHub edition of IsiX DICOM Viewer on macOS 15 or later.
+- Quit IsiX and check that `dcmtag2table-IsiX-Plugin.isixplugin` is in `~/Library/Application Support/IsiX/Plugins/`. Keep only one variant of the plugin installed.
+- Restart IsiX and look for `Plugins > Database > dcmtag2table-IsiX-Plugin`.
 
 ### "Build fails with Xcode"
 
-- Ensure you're using Xcode 15 or 16
-- Check that `python3` is in your PATH
-- Try the build script:
-  ```bash
-  cd dcmtag2table-Horos-Plugin
-  ./build.sh both
-  ```
-- Clean previous artifacts if needed:
-  ```bash
-  xcodebuild clean -project dcmtag2tableHorosPlugin.xcodeproj
-  ```
+Follow the [native build instructions](README.md#building-from-source). The SDK is included in the source repository.
 
 ## Usage Questions
 
@@ -47,7 +35,7 @@ See the README section "Inverted Index Script (Post-processing)" for details.
 
 ### Console logs
 
-Open Horos/OsiriX Console (inside the app) to view plugin logs after running `dcmtag2table`.
+In Console.app, filter by subsystem `io.github.thalesmms.dcmtag2table` while exporting.
 
 ### PHI and Privacy
 

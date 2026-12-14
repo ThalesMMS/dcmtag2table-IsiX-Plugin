@@ -4,7 +4,10 @@ All notable user-facing changes to this project should be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project should use SemVer-style prerelease tags while it remains pre-1.0.
 
-## [Unreleased]
+## [0.4.0] - 2026-12-14
+
+### Changed
+- The bundle and Database command are now named `dcmtag2table-IsiX-Plugin`. The plugin identifier is unchanged.
 
 ### Added
 - Restored custom CSV columns in the native IsiX export. The save panel picks up `~/dcmtag2table-output/tags.txt` and offers the defaults or another UTF-8 keyword file.

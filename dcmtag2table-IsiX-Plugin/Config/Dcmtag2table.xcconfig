@@ -5,10 +5,11 @@
 // Identity. The bundle identifier must be yours (reverse DNS) and stay the same
 // across versions: the application tells plugins apart by it, and the install
 // script refuses to replace a bundle that has another one.
-PRODUCT_NAME = Dcmtag2table
+PRODUCT_NAME = dcmtag2table-IsiX-Plugin
+PRODUCT_MODULE_NAME = Dcmtag2table
 PRODUCT_BUNDLE_IDENTIFIER = io.github.thalesmms.dcmtag2table
-MARKETING_VERSION = 0.3.0
-CURRENT_PROJECT_VERSION = 1
+MARKETING_VERSION = 0.4.0
+CURRENT_PROJECT_VERSION = 2
 
 // The class that adopts IsiXPlugin. Info.plist names it qualified by the Swift
 // module, $(PRODUCT_MODULE_NAME).$(ISIX_PLUGIN_ENTRY_CLASS): a bare class name

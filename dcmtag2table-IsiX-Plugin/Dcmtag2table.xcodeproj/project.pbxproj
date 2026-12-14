@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		81D66BF6C4C394E1D894958E /* Dcmtag2table.isixplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Dcmtag2table.isixplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		81D66BF6C4C394E1D894958E /* dcmtag2table-IsiX-Plugin.isixplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = dcmtag2table-IsiX-Plugin.isixplugin; sourceTree = BUILT_PRODUCTS_DIR; };
 		A7DDCBEE195637990D67DDEF /* SDK.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = SDK.xcconfig; sourceTree = "<group>"; };
 		B6C3FDF7043EAC042A58A9A2 /* Dcmtag2table.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Dcmtag2table.xcconfig; sourceTree = "<group>"; };
 		FB927D93CFC063EB2EF4A44F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -35,7 +35,7 @@
 		6CFEC8BA0CD7CEC4E9C1A7BD /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				81D66BF6C4C394E1D894958E /* Dcmtag2table.isixplugin */,
+				81D66BF6C4C394E1D894958E /* dcmtag2table-IsiX-Plugin.isixplugin */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -80,7 +80,7 @@
 			);
 			name = Dcmtag2table;
 			productName = Dcmtag2table;
-			productReference = 81D66BF6C4C394E1D894958E /* Dcmtag2table.isixplugin */;
+			productReference = 81D66BF6C4C394E1D894958E /* dcmtag2table-IsiX-Plugin.isixplugin */;
 			productType = "com.apple.product-type.bundle";
 		};
 /* End PBXNativeTarget section */

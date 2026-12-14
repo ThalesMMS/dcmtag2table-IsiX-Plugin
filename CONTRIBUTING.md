@@ -1,10 +1,10 @@
 # Contributing
 
-Thank you for your interest in contributing to the dcmtag2table plugin for Horos & OsiriX!
+Thank you for your interest in contributing to dcmtag2table-IsiX-Plugin!
 
 ## Where to Start
 
-This is a small OsiriX/Horos plugin with a clear scope: exporting DICOM metadata from the Database window to CSV.
+This IsiX plugin exports DICOM metadata from the Database window to CSV.
 
 **Good first contributions:**
 
@@ -21,17 +21,12 @@ This is a small OsiriX/Horos plugin with a clear scope: exporting DICOM metadata
 
 See the main [`README.md`](README.md) under "Building from Source."
 
-Required:
-
-- macOS 11+
-- Xcode 15/16+
-- Python 3 in PATH
-
-Use the provided `build.sh` script:
+From the repository root on macOS 15 or later with Xcode 16 or later, run
 
 ```bash
-cd dcmtag2table-Horos-Plugin
-./build.sh both  # or: horos | osirix
+cd dcmtag2table-IsiX-Plugin
+Tests/run-tests.sh
+script/build.sh --configuration Release
 ```
 
 ## Code of Conduct

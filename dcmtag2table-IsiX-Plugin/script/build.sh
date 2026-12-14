@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds Dcmtag2table.isixplugin into build/Products/<configuration>/ and checks it.
+# Builds dcmtag2table-IsiX-Plugin.isixplugin into build/Products/<configuration>/ and checks it.
 #
 #   script/build.sh [--configuration Debug|Release] [--arch arm64|x86_64|universal] [--sdk DIR]
 #

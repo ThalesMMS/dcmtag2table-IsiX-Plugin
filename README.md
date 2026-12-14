@@ -1,4 +1,4 @@
-# dcmtag2table Plugin for IsiX DICOM Viewer
+# dcmtag2table-IsiX-Plugin
 
 Plugin for **IsiX DICOM Viewer** that exports DICOM metadata (one row per series) to a CSV file.
 
@@ -10,8 +10,7 @@ The table is the one [kitamura-felipe](https://github.com/kitamura-felipe)'s [dc
 
 ## Release Status
 
-This repository is currently **prerelease-only**.
-There are no published GitHub Releases yet.
+The native plugin is pre-1.0. See the [public releases](https://github.com/ThalesMMS/dcmtag2table-IsiX-Plugin/releases) for distribution builds. The old Horos release is incompatible with the IsiX plugin API.
 
 See [RELEASE.md](RELEASE.md) for the packaging checklist, versioning plan, and the gating criteria for the first stable release.
 
@@ -26,17 +25,17 @@ See [RELEASE.md](RELEASE.md) for the packaging checklist, versioning plan, and t
 
 ## Installation
 
-1. Build the plugin (below), or obtain `Dcmtag2table.isixplugin` from a prerelease
+1. Build `dcmtag2table-IsiX-Plugin.isixplugin` from this checkout (see below)
 2. Quit IsiX DICOM Viewer
-3. Copy `Dcmtag2table.isixplugin` to `~/Library/Application Support/IsiX/Plugins/` (or run `script/install.py install`)
-4. Start IsiX DICOM Viewer and confirm the entry under `Plugins > Database > dcmtag2table`
+3. Move any previous `Dcmtag2table.isixplugin` or other variant of this plugin out of the Plugins folder. Both builds use the same identifier. Copy `dcmtag2table-IsiX-Plugin.isixplugin` to `~/Library/Application Support/IsiX/Plugins/` (or run `script/install.py install`)
+4. Start IsiX DICOM Viewer and confirm the entry under `Plugins > Database > dcmtag2table-IsiX-Plugin`
 
 ---
 
 ## Using the Plugin
 
 1. In the database window, optionally select the studies/series you want to export (with nothing selected, the entire database is exported)
-2. Choose `Plugins > Database > dcmtag2table`
+2. Choose `Plugins > Database > dcmtag2table-IsiX-Plugin`
 3. Choose the tags and where to save the CSV. The proposed name is `dcmtag2table_<date>_<time>.csv`
 4. The export runs in the background, listed with its progress in the application's Activity panel, where it can be cancelled; files it cannot read are logged with subsystem `io.github.thalesmms.dcmtag2table`
 5. An alert appears with the CSV path and row count
@@ -88,7 +87,7 @@ script/build.sh --configuration Release
 script/install.py install
 ```
 
-The bundle is written to `build/Products/<configuration>/Dcmtag2table.isixplugin`, signed ad hoc, and checked by `script/verify_bundle.py`. To give it to others, sign it with a Developer ID and notarize it.
+The bundle is written to `build/Products/<configuration>/dcmtag2table-IsiX-Plugin.isixplugin`, signed ad hoc, and checked by `script/verify_bundle.py`. To give it to others, sign it with a Developer ID and notarize it.
 
 To try it without touching your installed plugins or database, run the IsiX development application isolated: `script/run-isolated.sh --app <IsiX development app>`.
 

@@ -13,23 +13,12 @@ Until the checks below are routinely satisfied, publish only prereleases using `
 
 Before creating a prerelease:
 
-1. Confirm the plugin builds successfully for the intended target (`horos`, `osirix`, or `both`) using `./dcmtag2table-Horos-Plugin/build.sh ...`.
-2. Verify the expected zip artifacts exist under `Releases/Horos/` and/or `Releases/OsiriX/`.
-3. Smoke-test installation on the target app and confirm the menu entry appears under `Plugins > Database > dcmtag2table`.
-4. Run the plugin on a safe local sample dataset and confirm a CSV is produced in `~/dcmtag2table-output/`.
-5. Update `CHANGELOG.md` with user-facing changes.
-6. Create or update GitHub release notes, including which platform artifacts are attached and how they were validated.
+1. From `dcmtag2table-IsiX-Plugin/`, run `Tests/run-tests.sh` and `script/build.sh --configuration Release`.
+2. Check `build/Products/Release/dcmtag2table-IsiX-Plugin.isixplugin` with `script/verify_bundle.py` for arm64 and x86_64.
+3. Test `Plugins > Database > dcmtag2table-IsiX-Plugin` with synthetic data. Check both the default and custom columns at the chosen CSV destination.
+4. Update `CHANGELOG.md`. Use the public build for the [IsiX catalog](https://github.com/ThalesMMS/isixplugins). Sign with Developer ID, notarize and staple the bundle before zipping it.
+5. Publish a tagged prerelease with a single bundle at the ZIP root. Verify the catalog entry against the published download.
 
 ## Stable-release gates
 
-Do not cut `v1.0.0` until all of the following are true:
-
-- Both Horos and OsiriX packaging paths are reproducible by following the documented build steps.
-- At least one install-and-run smoke test has been documented for each supported platform.
-- The repository has an explicit changelog discipline and a repeatable prerelease process.
-- Release artifacts are published through GitHub Releases instead of relying on ad hoc checked-in files alone.
-- Known limitations and supported environment assumptions are documented clearly enough for outside users.
-
-## Suggested first real release
-
-When the checklist is passing consistently, start with a prerelease such as `v0.1.0` and attach the built `.osirixplugin.zip` files for the supported platform(s). Promote to `v1.0.0` only after the stable-release gates are met.
+Before publishing a stable version, document a successful install and export for each supported architecture, verify reproducible packaging, and document remaining limitations.

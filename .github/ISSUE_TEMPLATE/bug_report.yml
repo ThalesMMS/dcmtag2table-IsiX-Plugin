@@ -14,7 +14,7 @@ body:
       options:
         - label: I have searched existing issues and this is not a duplicate.
           required: true
-        - label: I am using a supported platform (Horos or OsiriX on macOS).
+        - label: I am using a supported platform (IsiX DICOM Viewer on macOS).
           required: true
   - type: textarea
     id: description
@@ -32,7 +32,7 @@ body:
       placeholder: |
         1. Go to '...'
         2. Click '...'
-        3. Choose 'Plugins > Database > dcmtag2table'
+        3. Choose 'Plugins > Database > dcmtag2table-IsiX-Plugin'
         4. See error...
     validations:
       required: true
@@ -50,9 +50,9 @@ body:
       description: |
         Provide details about your environment.
       value: |
-        - Plugin version: (e.g., from Releases/)
+        - Plugin version:
         - macOS version:
-        - Horos/OsiriX version:
+        - IsiX DICOM Viewer version:
         - Python version (if relevant):
     validations:
       required: true
@@ -63,7 +63,7 @@ body:
       description: >-
         Do not include PHI/PII. Paste only redacted logs from Xcode or application console.
         If logs may contain sensitive information, use the
-        [private reporting process](https://github.com/ThalesMMS/dcmtag2table-OsiriX-Horos-Plugin/security/policy)
+        [private reporting process](https://github.com/ThalesMMS/dcmtag2table-IsiX-Plugin/security/policy)
         before sharing.
       render: plain text
   - type: textarea
@@ -73,5 +73,5 @@ body:
       description: >-
         Do not include PHI/PII. Add only redacted details or screenshots. If screenshots,
         logs, or examples may contain sensitive information, use a private channel or email via the
-        [private reporting process](https://github.com/ThalesMMS/dcmtag2table-OsiriX-Horos-Plugin/security/policy)
+        [private reporting process](https://github.com/ThalesMMS/dcmtag2table-IsiX-Plugin/security/policy)
         before sharing.
