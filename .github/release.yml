@@ -1,0 +1,24 @@
+changelog:
+  categories:
+    - title: Highlights
+      labels:
+        - release:highlight
+        - feature
+    - title: Fixes
+      labels:
+        - bug
+        - fix
+    - title: Documentation
+      labels:
+        - documentation
+        - docs
+    - title: Maintenance
+      labels:
+        - chore
+        - ci
+        - dependencies
+  exclude:
+    labels:
+      - skip-changelog
+    authors:
+      - github-actions

@@ -28,12 +28,16 @@
 
 ### "Where does the CSV go?"
 
-By default, output is written to `~/dcmtag2table-output/` with timestamped filenames.
+The IsiX plugin asks where to save it; the name proposed is `dcmtag2table_<date>_<time>.csv`.
+(The former Horos/OsiriX plugin wrote to `~/dcmtag2table-output/`.)
 
 ### "How do I change the exported tags?"
 
-Create `~/dcmtag2table-output/tags.txt` with one DICOM keyword per line.
-The plugin will respect this list instead of using the default tag set.
+Use **Choose a tags file…** in the save panel or put a UTF-8 file at
+`~/dcmtag2table-output/tags.txt` for automatic selection. Use one DICOM keyword
+per line. See [Choosing columns](README.md#choosing-columns) for the available
+keywords and defaults. If a keyword is unsupported, correct the reported line
+before exporting again.
 
 ### "How do I build the inverted index?"
 
@@ -63,4 +67,4 @@ and institutional policies. Never publish CSV exports or indexes without confirm
 
 ## License
 
-This plugin is released under Apache 2.0. See `LICENSE`.
+This plugin is released under the GNU Lesser General Public License, version 3 (LGPL-3.0-only). See `LICENSE`, `COPYING.LESSER` and `COPYING`; the Python package in `dcmtag2table/` stays under the Apache License 2.0 (`dcmtag2table/LICENSE`).

@@ -5,3 +5,5 @@
 dcmtag2table-Horos-Plugin/Horos.framework/** linguist-vendored
 
 dcmtag2table-Horos-Plugin/OsiriXAPI.framework/** linguist-vendored
+
+dcmtag2table-IsiX-Plugin/SDK/** linguist-vendored

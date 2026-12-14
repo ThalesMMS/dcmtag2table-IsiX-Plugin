@@ -1,133 +1,136 @@
-# dcmtag2table Plugin for Horos & OsiriX
+# dcmtag2table Plugin for IsiX DICOM Viewer
 
-Plugin for **Horos** and **OsiriX** that exports DICOM metadata (one row per series) to a CSV file using a bundled Python pipeline.
+Plugin for **IsiX DICOM Viewer** that exports DICOM metadata (one row per series) to a CSV file.
 
-The core DICOM metadata extraction and processing logic of this plugin is powered by [kitamura-felipe](https://github.com/kitamura-felipe)'s [dcmtag2table](https://github.com/kitamura-felipe/dcmtag2table) project. This plugin serves as a macOS integration wrapper to bring that functionality directly into the medical imaging viewer.
+The table is the one [kitamura-felipe](https://github.com/kitamura-felipe)'s [dcmtag2table](https://github.com/kitamura-felipe/dcmtag2table) project makes. Up to version 0.2.0 the plugin ran that Python library; the export is now written in Swift inside the plugin and writes the same CSV, column for column, so that the plugin runs without Python, also where the application is sandboxed.
+
+> **Horos and OsiriX are no longer supported.** Horos is no longer maintained, and OsiriX is out of scope for this project. The former Horos/OsiriX plugin (`dcmtag2table-Horos-Plugin/`, `Releases/Horos|OsiriX/`) is kept only for reference and is not developed further.
 
 ---
 
 ## Release Status
 
 This repository is currently **prerelease-only**.
-There are no published GitHub Releases yet, and the `Releases/` directory may be empty between packaging runs.
-
-For now:
-- build from source using the steps below, or
-- use packaged `.zip` artifacts only when they are present in a prerelease or checked into `Releases/`
+There are no published GitHub Releases yet.
 
 See [RELEASE.md](RELEASE.md) for the packaging checklist, versioning plan, and the gating criteria for the first stable release.
 
 ---
 
+## Requirements
+
+- IsiX DICOM Viewer with plugin API version 1 (the Mac App Store edition does not load plugins), on Apple silicon or Intel
+- macOS 15+
+
+---
+
 ## Installation
 
-1. Obtain the appropriate `.zip` for your platform from a prerelease or from `Releases/<Platform>/` when present
-2. Unzip to get `dcmtag2tableHorosPlugin.osirixplugin`
-3. Copy to the plugins folder:
-   - **Horos:** `~/Library/Application Support/Horos/Plugins/`
-   - **OsiriX:** `~/Library/Application Support/OsiriX/Plugins/`
-4. Restart the application
-5. Confirm the entry under `Plugins > Database > dcmtag2table`
+1. Build the plugin (below), or obtain `Dcmtag2table.isixplugin` from a prerelease
+2. Quit IsiX DICOM Viewer
+3. Copy `Dcmtag2table.isixplugin` to `~/Library/Application Support/IsiX/Plugins/` (or run `script/install.py install`)
+4. Start IsiX DICOM Viewer and confirm the entry under `Plugins > Database > dcmtag2table`
 
 ---
 
 ## Using the Plugin
 
-1. In the Database window, optionally select the studies/series you want to export
+1. In the database window, optionally select the studies/series you want to export (with nothing selected, the entire database is exported)
 2. Choose `Plugins > Database > dcmtag2table`
-3. Progress logs appear in the console
-4. An alert appears with the CSV path and row count
-5. (Optional) Create `~/dcmtag2table-output/tags.txt` to override the default tag list
+3. Choose the tags and where to save the CSV. The proposed name is `dcmtag2table_<date>_<time>.csv`
+4. The export runs in the background, listed with its progress in the application's Activity panel, where it can be cancelled; files it cannot read are logged with subsystem `io.github.thalesmms.dcmtag2table`
+5. An alert appears with the CSV path and row count
 
-**Output:** Timestamped CSV files in `~/dcmtag2table-output/`
+**Output:** one CSV file, where you chose to save it; nothing else is written. By default it has a `Filename` column (the file of the series' first image) and the columns `StudyInstanceUID`, `StudyDescription`, `StudyDate`, `StudyTime`, `AccessionNumber`, `PatientID`, `PatientName`, `PatientSex`, `PatientAge`, `Modality`, `SeriesInstanceUID`, `SeriesDescription`, `SeriesNumber`, `ProtocolName`, `BodyPartExamined`, `Manufacturer`, `ManufacturerModelName` and `StationName`, rows sorted by `Filename`, values written as the former Python pipeline wrote them (`Not found` for an attribute the file lacks, several values as a bracketed list).
+
+### Choosing columns
+
+The save panel selects `~/dcmtag2table-output/tags.txt` automatically when available. Select **Default DICOM tags** to ignore it for one export. Select **Choose a tags file…** to pick a text file after confirming the CSV destination.
+
+Use UTF-8 and one case-sensitive DICOM keyword per line. For example,
+
+```text
+# Geometry and acquisition
+StudyInstanceUID
+Modality
+Rows
+Columns
+PixelSpacing
+SliceThickness
+```
+
+The CSV starts with `Filename` and follows the file's order. Blank lines and lines beginning with `#` are ignored. An empty list restores the 18 defaults, including patient identifiers. An unknown or unsupported keyword stops the export and identifies the line. A supported tag absent from a series produces `Not found`.
+
+The [keyword list](dcmtag2table-IsiX-Plugin/Dcmtag2table/Sources/Resources/DicomKeywords.tsv) covers top-level text, numeric and attribute-tag values, including file meta information. It excludes sequences, private tags, bulk binary data and pixels. The dictionary is a static subset of pydicom 3.0.2's public dictionary, distributed with its [MIT notice](dcmtag2table-IsiX-Plugin/Dcmtag2table/Sources/Resources/PydicomLicense.txt). The plugin uses Swift to read the list and export the CSV.
+
+### Compressed datasets
+
+The reader supports [Deflated Explicit VR Little Endian](https://dicom.nema.org/medical/dicom/current/output/chtml/part05/sect_A.5.html) (`1.2.840.10008.1.2.1.99`) through Apple's Compression framework. It decompresses in blocks and stops at pixel data. Files with corrupt compressed headers, inflated headers over 256 MiB or selected attributes over 16 MiB are logged as unreadable and skipped.
 
 ---
 
 ## Building from Source
 
-### Requirements
+Tests (no application needed): `dcmtag2table-IsiX-Plugin/Tests/run-tests.sh`. They write synthetic DICOM files to a temporary folder, check the header reader and the CSV, and, when a Python with pydicom, pandas and tqdm is found (`--python`), compare the CSV with the one the former Python pipeline (`Tests/reference/main.py`, with the `dcmtag2table/` package) writes for the same files.
 
-- macOS 11+
-- Xcode 15/16+
-- Python 3 available via `python3` in PATH
-- Python dependencies installed (see `python_script/requirements.txt`)
-
-### Build Script
-
-Use the included build script to compile for either or both platforms:
+Requirements: macOS 15+, Xcode 16+. The IsiXPluginKit SDK (from IsiX DICOM Viewer 6.0.8) is included in `dcmtag2table-IsiX-Plugin/SDK/`.
 
 ```bash
-cd dcmtag2table-Horos-Plugin
+cd dcmtag2table-IsiX-Plugin
 
-# Build for Horos only
-./build.sh horos
+# Debug, this Mac's architecture
+script/build.sh
 
-# Build for OsiriX only
-./build.sh osirix
+# Release, arm64 and x86_64
+script/build.sh --configuration Release
 
-# Build for both platforms
-./build.sh both
+# Install into ~/Library/Application Support/IsiX/Plugins/ (quit IsiX first)
+script/install.py install
 ```
 
-The script will:
-1. Configure the project for the target platform
-2. Compile the plugin
-3. Copy to `Releases/<Platform>/`
-4. Create a zip file automatically
+The bundle is written to `build/Products/<configuration>/Dcmtag2table.isixplugin`, signed ad hoc, and checked by `script/verify_bundle.py`. To give it to others, sign it with a Developer ID and notarize it.
 
-### Manual Build
-
-```bash
-# For Horos
-cp dcmtag2tableHorosPlugin.xcodeproj/project_Horos.pbxproj \
-   dcmtag2tableHorosPlugin.xcodeproj/project.pbxproj
-cp dcmtag2tableHorosPlugin-Bridging-Header_Horos.h \
-   dcmtag2tableHorosPlugin-Bridging-Header.h
-
-# For OsiriX
-cp dcmtag2tableHorosPlugin.xcodeproj/project_OsiriX.pbxproj \
-   dcmtag2tableHorosPlugin.xcodeproj/project.pbxproj
-cp dcmtag2tableHorosPlugin-Bridging-Header_OsiriX.h \
-   dcmtag2tableHorosPlugin-Bridging-Header.h
-
-# Then build
-xcodebuild -project dcmtag2tableHorosPlugin.xcodeproj \
-           -configuration Release build
-```
+To try it without touching your installed plugins or database, run the IsiX development application isolated: `script/run-isolated.sh --app <IsiX development app>`.
 
 ---
 
 ## Repository Layout
 
 ```
-dcmtag2table-Horos-Plugin/
-├── build.sh                                    # Build script for both platforms
-├── Plugin.swift                                # Main plugin source code
-├── python_script/                              # Bundled Python pipeline
-├── dcmtag2tableHorosPlugin.xcodeproj/
-│   ├── project_Horos.pbxproj                   # Xcode project for Horos
-│   └── project_OsiriX.pbxproj                  # Xcode project for OsiriX
-├── dcmtag2tableHorosPlugin-Bridging-Header_Horos.h
-├── dcmtag2tableHorosPlugin-Bridging-Header_OsiriX.h
-├── Horos.framework/                            # Horos SDK
-└── OsiriXAPI.framework/                        # OsiriX SDK
+dcmtag2table-IsiX-Plugin/                       # IsiX plugin (plugin API 1)
+├── Dcmtag2table/Sources/                       # Swift sources (IsiXPluginKit): plugin, header reader, CSV
+├── Tests/                                      # run-tests.sh: reader and CSV on synthetic files
+├── python_script/                              # Offline helper (not in the plugin)
+├── Config/                                     # Build settings and Info.plist
+├── Dcmtag2table.xcodeproj/
+├── SDK/                                        # IsiXPluginKit SDK
+└── script/                                     # Build, verify, install, run isolated
 dcmtag2table/                                   # Original dcmtag2table Python library
-Releases/
-├── Horos/                                      # Pre-built plugin for Horos
-└── OsiriX/                                     # Pre-built plugin for OsiriX
+dcmtag2table-Horos-Plugin/, Releases/           # Legacy Horos/OsiriX plugin (frozen)
 ```
 
 ---
 
 ## License
 
-Apache 2.0. See `LICENSE`.
+Copyright © 2025–2026 Thales Matheus Mendonça Santos.
+
+The dcmtag2table plugin is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General
+Public License as published by the Free Software Foundation, version 3 of the License (LGPL-3.0-only). It is
+distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. The notice is in [`LICENSE`](LICENSE), the text of the licence
+in [`COPYING.LESSER`](COPYING.LESSER) and the text of the GNU General Public License, which it incorporates, in
+[`COPYING`](COPYING). Revisions published before 2026-12-07 were under the GNU General Public License, version 3 or
+later, and those before 2026-11-25 under the Apache License 2.0.
+
+The Python package in `dcmtag2table/` is [kitamura-felipe](https://github.com/kitamura-felipe)'s dcmtag2table and stays under the
+Apache License 2.0 (`dcmtag2table/LICENSE`).
 
 ---
 
 ## Versioning & Changelog
 
-Until the project has repeatable packaging and install validation for both Horos and OsiriX, use `0.y.z` pre-1.0 versions such as `v0.1.0` or `v0.1.0-rc.1`.
+Until the project has repeatable packaging and install validation for IsiX DICOM Viewer, use `0.y.z` pre-1.0 versions such as `v0.1.0` or `v0.1.0-rc.1`.
 
 Track user-facing changes in [CHANGELOG.md](CHANGELOG.md). GitHub auto-generated release notes are enabled via [`.github/release.yml`](.github/release.yml).
 
@@ -152,7 +155,7 @@ This repo includes a helper script to build inverted indexes from a CSV exported
 by the plugin. It is intended for offline analysis and is not bundled in the
 plugin package.
 
-Location: `dcmtag2table-Horos-Plugin/python_script/build_inverted_index.py`
+Location: `dcmtag2table-IsiX-Plugin/python_script/build_inverted_index.py`
 
 Inputs:
 - `--csv`: plugin CSV export
@@ -166,10 +169,10 @@ Outputs:
 Example:
 
 ```bash
-python3 dcmtag2table-Horos-Plugin/python_script/build_inverted_index.py \
-  --csv ~/dcmtag2table-output/dcmtag2table_YYYYMMDD_HHMMSS.csv \
-  --tags-file ~/dcmtag2table-output/tags.txt \
-  --output-dir ~/dcmtag2table-output/indexes
+python3 dcmtag2table-IsiX-Plugin/python_script/build_inverted_index.py \
+  --csv ~/Documents/dcmtag2table_YYYYMMDD_HHMMSS.csv \
+  --tags-file ~/Documents/tags.txt \
+  --output-dir ~/Documents/indexes
 ```
 
 Notes:
