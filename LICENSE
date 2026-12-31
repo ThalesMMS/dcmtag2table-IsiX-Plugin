@@ -16,7 +16,9 @@ version 3, whose text is in COPYING. If either file is missing, see
 <https://www.gnu.org/licenses/>.
 
 This notice covers the plugin code of this repository. The Python package in
-dcmtag2table/, by another author, stays under the Apache License, Version 2.0,
-whose text is in dcmtag2table/LICENSE.
+dcmtag2table/, by Felipe Campos Kitamura and modified here, stays under the
+Apache License, Version 2.0, whose text is in dcmtag2table/LICENSE. So do its
+copies in dcmtag2table-Horos-Plugin/ and Releases/, each with the text of that
+license in its folder.
 
 SPDX-License-Identifier: LGPL-3.0-only

@@ -1,3 +1,10 @@
+# Part of dcmtag2table, by Felipe Campos Kitamura
+# (https://github.com/kitamura-felipe/dcmtag2table), licensed under the Apache
+# License, Version 2.0. The text of the license is in the LICENSE file of this folder.
+#
+# Modified by Thales Matheus Mendonça Santos in 2026: divided from dcmtag2table.py into this
+# module and revised.
+
 non_phi_ct_dicom_tags = [  # These are required tags for CT. Make sure to change this when working with other modalities (MR, CR, US)
     "PixelData",
     "SeriesNumber",  # Number of the series within the study

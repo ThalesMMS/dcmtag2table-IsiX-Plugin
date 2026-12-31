@@ -104,7 +104,7 @@ dcmtag2table-IsiX-Plugin/                       # IsiX plugin (plugin API 1)
 ├── Dcmtag2table.xcodeproj/
 ├── SDK/                                        # IsiXPluginKit SDK
 └── script/                                     # Build, verify, install, run isolated
-dcmtag2table/                                   # Original dcmtag2table Python library
+dcmtag2table/                                   # dcmtag2table Python library by kitamura-felipe, modified here (Apache 2.0)
 dcmtag2table-Horos-Plugin/, Releases/           # Legacy Horos/OsiriX plugin (frozen)
 ```
 
@@ -122,8 +122,9 @@ in [`COPYING.LESSER`](COPYING.LESSER) and the text of the GNU General Public Lic
 [`COPYING`](COPYING). Revisions published before 2026-12-07 were under the GNU General Public License, version 3 or
 later, and those before 2026-11-25 under the Apache License 2.0.
 
-The Python package in `dcmtag2table/` is [kitamura-felipe](https://github.com/kitamura-felipe)'s dcmtag2table and stays under the
-Apache License 2.0 (`dcmtag2table/LICENSE`).
+The Python package in `dcmtag2table/` is [kitamura-felipe](https://github.com/kitamura-felipe)'s dcmtag2table, modified here, and stays under the
+Apache License 2.0 (`dcmtag2table/LICENSE`). So do the reduced copies of it in the former plugin (`python_script/dcmtag2table/` in
+`dcmtag2table-Horos-Plugin/` and in the bundles of `Releases/`), each with the text of the license in its folder.
 
 ---
 

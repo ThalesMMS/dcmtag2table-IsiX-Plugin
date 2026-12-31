@@ -1,3 +1,10 @@
+# Part of dcmtag2table, by Felipe Campos Kitamura
+# (https://github.com/kitamura-felipe/dcmtag2table), licensed under the Apache
+# License, Version 2.0. The text of the license is in the LICENSE file of this folder.
+#
+# Modified by Thales Matheus Mendonça Santos in 2026: divided from dcmtag2table.py into this
+# module and revised.
+
 import time
 
 import pandas as pd

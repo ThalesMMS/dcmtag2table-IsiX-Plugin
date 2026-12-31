@@ -4,13 +4,17 @@
 <dict>
 	<key>files</key>
 	<dict>
+		<key>Resources/python_script/dcmtag2table/LICENSE</key>
+		<data>
+		ffBZWXCZu33PJdKprt+vRGX3LY0=
+		</data>
 		<key>Resources/python_script/dcmtag2table/__init__.py</key>
 		<data>
-		veHrAPFqbw1QbojRRAsbikJFr8Y=
+		Y1eInM8TcYk5QhYLCZs3Y/BAzI8=
 		</data>
 		<key>Resources/python_script/dcmtag2table/dcmtag2table.py</key>
 		<data>
-		FumdlzWBeFRrt0qexnZqHCRwe4w=
+		Mgmko6uwttqswhr1M1bsWK0L2uc=
 		</data>
 		<key>Resources/python_script/main.py</key>
 		<data>
@@ -23,18 +27,25 @@
 	</dict>
 	<key>files2</key>
 	<dict>
+		<key>Resources/python_script/dcmtag2table/LICENSE</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xx0jnfkXJvxRnG63LTGOxlggYnIysveWIZ6H3PNdCrQ=
+			</data>
+		</dict>
 		<key>Resources/python_script/dcmtag2table/__init__.py</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			iwygiDGKdfRaL5yA6bgkdbfy8M+xHl2pSRx/OHUsupE=
+			vKTR4KP3+UVQcZie8SLyiE1RLwIpc63OeyYD27vSTlA=
 			</data>
 		</dict>
 		<key>Resources/python_script/dcmtag2table/dcmtag2table.py</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			pL+g8hIJvk1iB0gaGF3QpjWkZbvioqVSePkBk4k+Meo=
+			qPTTrq4YOuIYgowFVTbgQlppXN+pHuME1zzPq7Ir+ME=
 			</data>
 		</dict>
 		<key>Resources/python_script/main.py</key>
